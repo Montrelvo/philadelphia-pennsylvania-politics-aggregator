@@ -1,0 +1,45 @@
+{
+  "layer": "City Hall \u2014 Philadelphia",
+  "feeds": [
+    {
+      "name": "WHYY News",
+      "url": "https://whyy.org/feed/",
+      "scope": "Philadelphia"
+    },
+    {
+      "name": "Billy Penn",
+      "url": "https://billypenn.com/feed/",
+      "scope": "Philadelphia"
+    },
+    {
+      "name": "The Philadelphia Citizen \u2014 Politics",
+      "url": "https://thephiladelphiacitizen.org/category/politics/feed/",
+      "scope": "Philadelphia"
+    },
+    {
+      "name": "Philadelphia Magazine \u2014 News",
+      "url": "https://www.phillymag.com/news/feed/",
+      "scope": "Philadelphia"
+    },
+    {
+      "name": "Philadelphia Weekly",
+      "url": "https://philadelphiaweekly.com/feed/",
+      "scope": "Philadelphia"
+    },
+    {
+      "name": "WURD Radio",
+      "url": "https://wurdradio.com/feed/",
+      "scope": "Philadelphia"
+    },
+    {
+      "name": "6abc Action News",
+      "url": "https://6abc.com/feed/",
+      "scope": "Philadelphia"
+    },
+    {
+      "name": "PHL17",
+      "url": "https://phl17.com/feed/",
+      "scope": "Philadelphia"
+    }
+  ]
+}
