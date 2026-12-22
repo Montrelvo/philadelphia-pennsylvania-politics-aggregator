@@ -1,0 +1,20 @@
+{
+  "layer": "Money & Oversight",
+  "feeds": [
+    {
+      "name": "Philadelphia City Controller",
+      "url": "https://controller.phila.gov/feed/",
+      "scope": "Philadelphia \u2014 official"
+    },
+    {
+      "name": "Pennsylvania Auditor General",
+      "url": "https://www.paauditor.gov/feed/",
+      "scope": "Pennsylvania \u2014 official"
+    },
+    {
+      "name": "School District of Philadelphia",
+      "url": "https://www.philasd.org/feed/",
+      "scope": "Philadelphia \u2014 official"
+    }
+  ]
+}
