@@ -1,0 +1,25 @@
+{
+  "layer": "The Statehouse \u2014 Harrisburg",
+  "feeds": [
+    {
+      "name": "Pennsylvania Capital-Star",
+      "url": "https://penncapital-star.com/feed/",
+      "scope": "Pennsylvania"
+    },
+    {
+      "name": "Spotlight PA via WITF",
+      "url": "https://www.witf.org/feed/",
+      "scope": "Pennsylvania"
+    },
+    {
+      "name": "PoliticsPA",
+      "url": "https://www.politicspa.com/feed/",
+      "scope": "Pennsylvania"
+    },
+    {
+      "name": "PennLive Politics",
+      "url": "https://www.pennlive.com/arc/outboundfeeds/rss/category/politics/?outputType=xml",
+      "scope": "Pennsylvania"
+    }
+  ]
+}
