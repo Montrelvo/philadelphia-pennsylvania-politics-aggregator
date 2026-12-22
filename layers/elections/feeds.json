@@ -1,0 +1,15 @@
+{
+  "layer": "Elections",
+  "feeds": [
+    {
+      "name": "Philadelphia Tribune \u2014 Elections",
+      "url": "https://www.phillytrib.com/search/?f=rss&t=article&l=25&c%5B%5D=news%2Felections",
+      "scope": "Philadelphia"
+    },
+    {
+      "name": "NBC10 Philadelphia \u2014 Politics",
+      "url": "https://www.nbcphiladelphia.com/news/politics/?rss=y",
+      "scope": "Philadelphia"
+    }
+  ]
+}
