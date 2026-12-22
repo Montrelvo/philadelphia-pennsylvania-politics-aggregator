@@ -27,6 +27,14 @@ FEEDS = [
     ("PennLive Politics", "https://www.pennlive.com/arc/outboundfeeds/rss/category/politics/?outputType=xml", "Pennsylvania"),
     ("WHYY News", "https://whyy.org/feed/", "Philadelphia"),
     ("Billy Penn", "https://billypenn.com/feed/", "Philadelphia"),
+    ("NBC10 Philadelphia — Politics", "https://www.nbcphiladelphia.com/news/politics/?rss=y", "Philadelphia"),
+    ("6abc Action News", "https://6abc.com/feed/", "Philadelphia"),
+    ("The Philadelphia Citizen — Politics", "https://thephiladelphiacitizen.org/category/politics/feed/", "Philadelphia"),
+    ("Philadelphia Tribune — Elections", "https://www.phillytrib.com/search/?f=rss&t=article&l=25&c%5B%5D=news%2Felections", "Philadelphia"),
+    ("Philadelphia Magazine — News", "https://www.phillymag.com/news/feed/", "Philadelphia"),
+    ("Philadelphia Weekly", "https://philadelphiaweekly.com/feed/", "Philadelphia"),
+    ("WURD Radio", "https://wurdradio.com/feed/", "Philadelphia"),
+    ("PHL17", "https://phl17.com/feed/", "Philadelphia"),
     ("Philadelphia City Council", "https://phlcouncil.com/feed/", "Philadelphia — official"),
 ]
 
@@ -180,7 +188,7 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 0 18px 30px; font-size: .85
 {''.join(sections)}
 {fail_note}
 </main>
-<footer>Sources: Pennsylvania Capital-Star, WITF, PoliticsPA, PennLive Politics, WHYY News, Billy Penn, and Philadelphia City Council (official). Built from the same public feeds any reader or newsroom can subscribe to. Refreshed every few hours.</footer>
+<footer>Sources: Pennsylvania Capital-Star, WITF, PoliticsPA, PennLive Politics, WHYY News, Billy Penn, NBC10 Philadelphia, 6abc Action News, The Philadelphia Citizen, The Philadelphia Tribune, Philadelphia Magazine, Philadelphia Weekly, WURD Radio, PHL17, and Philadelphia City Council (official). Built from the same public feeds any reader or newsroom can subscribe to. Refreshed every few hours.</footer>
 <script>
 var q = document.getElementById('q');
 q.addEventListener('input', function () {{
