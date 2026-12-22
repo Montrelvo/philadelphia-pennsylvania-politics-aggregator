@@ -1,0 +1,20 @@
+{
+  "layer": "Official & Press Releases",
+  "feeds": [
+    {
+      "name": "Philadelphia City Council",
+      "url": "https://phlcouncil.com/feed/",
+      "scope": "Philadelphia \u2014 official"
+    },
+    {
+      "name": "Philadelphia District Attorney",
+      "url": "https://phillyda.org/feed/",
+      "scope": "Philadelphia \u2014 official releases"
+    },
+    {
+      "name": "FBI Philadelphia Field Office",
+      "url": "https://www.fbi.gov/feeds/philadelphia-news/rss.xml",
+      "scope": "Philadelphia \u2014 official releases"
+    }
+  ]
+}
