@@ -36,6 +36,8 @@ FEEDS = [
     ("WURD Radio", "https://wurdradio.com/feed/", "Philadelphia"),
     ("PHL17", "https://phl17.com/feed/", "Philadelphia"),
     ("Philadelphia City Council", "https://phlcouncil.com/feed/", "Philadelphia — official"),
+    ("Philadelphia District Attorney", "https://phillyda.org/feed/", "Philadelphia — official releases"),
+    ("FBI Philadelphia Field Office", "https://www.fbi.gov/feeds/philadelphia-news/rss.xml", "Philadelphia — official releases"),
 ]
 
 MAX_RIVER = 90
@@ -188,7 +190,7 @@ footer {{ max-width: 860px; margin: 0 auto; padding: 0 18px 30px; font-size: .85
 {''.join(sections)}
 {fail_note}
 </main>
-<footer>Sources: Pennsylvania Capital-Star, WITF, PoliticsPA, PennLive Politics, WHYY News, Billy Penn, NBC10 Philadelphia, 6abc Action News, The Philadelphia Citizen, The Philadelphia Tribune, Philadelphia Magazine, Philadelphia Weekly, WURD Radio, PHL17, and Philadelphia City Council (official). Built from the same public feeds any reader or newsroom can subscribe to. Refreshed every few hours.</footer>
+<footer>Sources: Pennsylvania Capital-Star, WITF, PoliticsPA, PennLive Politics, WHYY News, Billy Penn, NBC10 Philadelphia, 6abc Action News, The Philadelphia Citizen, The Philadelphia Tribune, Philadelphia Magazine, Philadelphia Weekly, WURD Radio, PHL17, Philadelphia City Council (official), the Philadelphia District Attorney's office, and the FBI Philadelphia field office. Built from the same public feeds any reader or newsroom can subscribe to. Refreshed every few hours.</footer>
 <script>
 var q = document.getElementById('q');
 q.addEventListener('input', function () {{
