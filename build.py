@@ -31,6 +31,9 @@ DESC_LEN = 240
 # (name, feed url, scope) — every feed verified live 2026-12-21/22;
 # Axios Philadelphia verified and swapped into Elections 2026-12-23
 # (the Tribune elections search feed went stale and kept failing).
+# Chalkbeat Philadelphia verified and swapped into Money & Oversight
+# 2026-12-23 (the School District feed kept dropping connections);
+# its feed is Atom format, handled in fetch_items.
 FEEDS = [
     ("Pennsylvania Capital-Star", "https://penncapital-star.com/feed/", "Pennsylvania"),
     ("Spotlight PA via WITF", "https://www.witf.org/feed/", "Pennsylvania"),
@@ -51,7 +54,7 @@ FEEDS = [
     ("FBI Philadelphia Field Office", "https://www.fbi.gov/feeds/philadelphia-news/rss.xml", "Philadelphia — official releases"),
     ("Philadelphia City Controller", "https://controller.phila.gov/feed/", "Philadelphia — official"),
     ("Pennsylvania Auditor General", "https://www.paauditor.gov/feed/", "Pennsylvania — official"),
-    ("School District of Philadelphia", "https://www.philasd.org/feed/", "Philadelphia — official"),
+    ("Chalkbeat Philadelphia", "https://www.chalkbeat.org/arc/outboundfeeds/rss/category/philadelphia/?outputType=xml", "Philadelphia"),
 ]
 
 # Layer pages: (file, display name, [feed names]) — each feed in exactly one layer.
@@ -66,7 +69,7 @@ LAYERS = [
     ("elections.html", "Elections",
      ["Axios Philadelphia", "NBC10 Philadelphia — Politics"]),
     ("money-and-oversight.html", "Money & Oversight",
-     ["Philadelphia City Controller", "Pennsylvania Auditor General", "School District of Philadelphia"]),
+     ["Philadelphia City Controller", "Pennsylvania Auditor General", "Chalkbeat Philadelphia"]),
 ]
 
 NAV = [("index.html", "All Sources")] + [(f, n) for f, n, _ in LAYERS] + [("needles.html", "Needles")]
@@ -124,6 +127,24 @@ def fetch_items(name, url, scope):
         if title and link:
             items.append({"source": name, "scope": scope, "title": title,
                           "link": link, "when": when, "desc": desc})
+    if not items:
+        # Atom feeds (Chalkbeat Philadelphia): entries instead of items,
+        # link is an href attribute, dates are ISO format.
+        atom = "{http://www.w3.org/2005/Atom}"
+        for node in root.iter(atom + "entry"):
+            title = clean_text(node.findtext(atom + "title"))
+            link = ""
+            for ln in node.findall(atom + "link"):
+                if ln.get("rel") in (None, "alternate"):
+                    link = (ln.get("href") or "").strip()
+                    break
+            when = parse_date(node.findtext(atom + "published")
+                              or node.findtext(atom + "updated"))
+            raw_desc = node.findtext(atom + "summary") or node.findtext(atom + "content") or ""
+            desc = clean_text(html.unescape(raw_desc), DESC_LEN)
+            if title and link:
+                items.append({"source": name, "scope": scope, "title": title,
+                              "link": link, "when": when, "desc": desc})
     return items
 
 
