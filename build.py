@@ -28,7 +28,9 @@ MAX_PER_SOURCE = 25
 MAX_NEEDLES = 40
 DESC_LEN = 240
 
-# (name, feed url, scope) — every feed verified live 2026-12-21/22
+# (name, feed url, scope) — every feed verified live 2026-12-21/22;
+# Axios Philadelphia verified and swapped into Elections 2026-12-23
+# (the Tribune elections search feed went stale and kept failing).
 FEEDS = [
     ("Pennsylvania Capital-Star", "https://penncapital-star.com/feed/", "Pennsylvania"),
     ("Spotlight PA via WITF", "https://www.witf.org/feed/", "Pennsylvania"),
@@ -39,7 +41,7 @@ FEEDS = [
     ("NBC10 Philadelphia — Politics", "https://www.nbcphiladelphia.com/news/politics/?rss=y", "Philadelphia"),
     ("6abc Action News", "https://6abc.com/feed/", "Philadelphia"),
     ("The Philadelphia Citizen — Politics", "https://thephiladelphiacitizen.org/category/politics/feed/", "Philadelphia"),
-    ("Philadelphia Tribune — Elections", "https://www.phillytrib.com/search/?f=rss&t=article&l=25&c%5B%5D=news%2Felections", "Philadelphia"),
+    ("Axios Philadelphia", "https://api.axios.com/feed/audience/philadelphia", "Philadelphia"),
     ("Philadelphia Magazine — News", "https://www.phillymag.com/news/feed/", "Philadelphia"),
     ("Philadelphia Weekly", "https://philadelphiaweekly.com/feed/", "Philadelphia"),
     ("WURD Radio", "https://wurdradio.com/feed/", "Philadelphia"),
@@ -62,7 +64,7 @@ LAYERS = [
      ["WHYY News", "Billy Penn", "The Philadelphia Citizen — Politics", "Philadelphia Magazine — News",
       "Philadelphia Weekly", "WURD Radio", "6abc Action News", "PHL17"]),
     ("elections.html", "Elections",
-     ["Philadelphia Tribune — Elections", "NBC10 Philadelphia — Politics"]),
+     ["Axios Philadelphia", "NBC10 Philadelphia — Politics"]),
     ("money-and-oversight.html", "Money & Oversight",
      ["Philadelphia City Controller", "Pennsylvania Auditor General", "School District of Philadelphia"]),
 ]
