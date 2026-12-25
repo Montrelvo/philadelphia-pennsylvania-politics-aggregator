@@ -62,4 +62,5 @@ jobs:
 
       - name: Note a held run
         if: steps.build.outputs.held == 'true'
-        run: echo "HELD, previous pages kept: ${{ steps.build.outputs.summary }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "HELD, previous pages kept: ${{ steps.build.outputs.summary }}" >> "$GITHUB_STEP_SUMMARY"
