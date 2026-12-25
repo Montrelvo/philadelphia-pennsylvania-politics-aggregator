@@ -118,7 +118,7 @@ def fetch_items(name, url, scope):
     # (IncompleteRead); retry a few times before giving up on a feed.
     import time
     last_exc = None
-    for attempt in range(4):
+    for attempt in range(2):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=25) as resp:
@@ -126,7 +126,7 @@ def fetch_items(name, url, scope):
             break
         except Exception as exc:
             last_exc = exc
-            if attempt < 3:
+            if attempt < 1:
                 time.sleep(2)
     else:
         raise last_exc
@@ -307,6 +307,13 @@ def main():
         except Exception as exc:
             failures.append(f"{name}: {exc.__class__.__name__}")
             store[name] = (scope, [])
+
+    # Completeness guard: a run where most feeds failed would publish a
+    # much thinner river over a fuller one. Keep the previous pages and
+    # fail loudly instead; the next timer run tries again.
+    if len(failures) > 6:
+        print(f"held previous pages: {len(failures)} of {len(FEEDS)} feeds failed: {failures}")
+        sys.exit(2)
 
     def dedupe(names):
         seen, out = set(), []
