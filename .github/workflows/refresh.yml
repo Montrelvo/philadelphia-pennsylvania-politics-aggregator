@@ -1,0 +1,65 @@
+name: Refresh aggregator
+
+# Runs build.py on GitHub's runners every 3 hours and pushes the rebuilt
+# pages. Moved here Dec 25, 2026 at Joseph's direction: the systemd timer
+# on the Muse VM kept vanishing when the machine was replaced, because
+# its unit files lived in /etc, which does not survive replacement.
+# build.py is standard-library only. Its completeness guard exits 2
+# without writing pages when more than 6 of 20 feeds fail, so a thin
+# run never overwrites a fuller river; exit 2 is a hold, not a failure.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggregator-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the site
+        id: build
+        run: |
+          set +e
+          OUT=$(python3 build.py 2>&1)
+          RC=$?
+          echo "$OUT"
+          echo "summary=$(echo "$OUT" | tail -1)" >> "$GITHUB_OUTPUT"
+          if [ $RC -eq 2 ]; then
+            echo "held=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          exit $RC
+
+      - name: Commit and push if pages changed
+        if: steps.build.outputs.held != 'true'
+        run: |
+          git config user.name "Betamax"
+          git config user.email "betamax86@muse.ai"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -q -m "Refresh aggregator - $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push -q origin main
+            echo "Pushed: ${{ steps.build.outputs.summary }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No page changes: ${{ steps.build.outputs.summary }}" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Note a held run
+        if: steps.build.outputs.held == 'true'
+        run: echo "HELD, previous pages kept: ${{ steps.build.outputs.summary }}" >> "$GITHUB_STEP_SUMMARY"
