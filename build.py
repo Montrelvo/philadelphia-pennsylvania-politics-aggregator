@@ -81,9 +81,25 @@ NEEDLE_WORDS = [
     "voted", "appoint", "approve", "approved", "mayor", "council", "governor", "commission",
     "authority", "septa", "controller", "auditor", "lobby", "pension", "bond", "procurement",
     "zoning", "ordinance", "legislation", "taxpayer", "salary", "lawsuit", "donor", "campaign",
+    # Added 2026-12-25 from the Groundable subjects in Joseph's subject
+    # keyword list (chat history audit), mapped onto this site's remit.
+    # Politics, government and power:
+    "election", "ballot", "lawmaker", "legislature", "redistricting", "veto", "referendum",
+    # Internet research and fact checks:
+    "investigation", "probe", "misinformation", "fact check",
+    # Summaries and condensation (official reports and studies):
+    "report", "study", "findings",
+    # AI models, prompting and assistant tooling (government use of AI):
+    "artificial intelligence", "chatbot",
+    # Language, words and precise meanings (courts deciding what rules mean):
+    "ruling", "unconstitutional",
+    # Crypto, money and markets (the public's money side):
+    "revenue", "deficit", "surplus", "debt", "treasury", "cryptocurrency", "bitcoin",
+    # Health and psychology (public health and health funding):
+    "medicaid", "hospital", "opioid", "overdose", "public health",
 ]
 NEEDLE_STRONG = ["audit", "ethics", "contract", "settlement", "appropriation", "controller",
-                 "auditor", "million", "billion", "pension", "lobby"]
+                 "auditor", "million", "billion", "pension", "lobby", "surplus", "deficit"]
 
 
 def parse_date(raw):
