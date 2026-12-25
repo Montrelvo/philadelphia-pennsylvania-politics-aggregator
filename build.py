@@ -114,9 +114,22 @@ def clean_text(raw, limit=None):
 
 
 def fetch_items(name, url, scope):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        data = resp.read()
+    # The service route intermittently truncates feed reads
+    # (IncompleteRead); retry a few times before giving up on a feed.
+    import time
+    last_exc = None
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                data = resp.read()
+            break
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 3:
+                time.sleep(2)
+    else:
+        raise last_exc
     root = ET.fromstring(data)
     items = []
     for node in root.iter("item"):
